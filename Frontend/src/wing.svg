@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 700" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="red" x2=".6" y2="1">
+      <stop stop-color="#ff001b"/>
+      <stop offset=".38" stop-color="#e50017"/>
+      <stop offset=".85" stop-color="#38000a"/>
+    </linearGradient>
+    <linearGradient id="dark" x2=".1" y2="1">
+      <stop stop-color="#85000c"/>
+      <stop offset="1" stop-color="#150204"/>
+    </linearGradient>
+    <filter id="ink" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".21" numOctaves="4" seed="37" result="t"/>
+      <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -1.7"/>
+    </filter>
+    <pattern id="net" width="32" height="50" patternUnits="userSpaceOnUse">
+      <path d="M0 25 16 0 32 25 16 50Z" fill="none" stroke="black" stroke-opacity=".19" stroke-width="1.8"/>
+    </pattern>
+  </defs>
+  <path fill="url(#dark)" d="M0 280 280 700H0Z"/>
+  <path fill="#f70020" d="M0 11 354 585V596L0 19Z"/>
+  <path fill="url(#red)" d="M0 34 358 616V700H216L0 294Z"/>
+  <path fill="#ff0923" d="M0 308 210 700H205L0 315Z"/>
+  <path fill="url(#net)" d="M0 34 358 616V700H0Z"/>
+  <path opacity=".35" filter="url(#ink)" d="M0 0H360V700H0Z"/>
+</svg>

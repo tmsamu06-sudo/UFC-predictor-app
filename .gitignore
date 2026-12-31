@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.venv/
+.env
+node_modules/
+dist/
+AI/scraper.py
+AI/missing_links.txt
+AI/model.json
+AI/data
