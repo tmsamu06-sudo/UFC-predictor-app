@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from pathlib import Path
 import sys
 from typing import Annotated
@@ -30,6 +31,7 @@ app.add_middleware(
 
 events_path = Path(scraper.__file__).parent / "data" / "master_upcoming.csv"
 refresh_lock = asyncio.Lock()
+logger = logging.getLogger(__name__)
 
 
 @app.get("/events")
@@ -85,8 +87,10 @@ async def refresh_events(request: Request) -> FileResponse:
                 raise HTTPException(status_code=499, detail="Refresh canceled.")
             scraper.create_master_upcoming_dataset(events, fights, fighters)
         except (PlaywrightError, ValueError, OSError) as exc:
+            logger.exception("Events refresh failed")
             raise HTTPException(
-                status_code=502, detail="Could not refresh events."
+                status_code=502,
+                detail=f"Could not refresh events: {exc}",
             ) from exc
 
         return get_events()
